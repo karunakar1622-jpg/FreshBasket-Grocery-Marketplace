@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBasket | Farm-to-Door Organic Grocery Marketplace</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & PALETTE
+           ========================================================================== */
+        :root {
+            --fb-green-dark: #1B6B3A;
+            --fb-green-primary: #2E8B57;
+            --fb-green-light: #E8F5EE;
+            --fb-green-hover: #14532D;
+            --fb-cream-bg: #F8FAF6;
+            --fb-cream-warm: #F4F1EA;
+            --fb-white: #FFFFFF;
+            --fb-text-dark: #1A241E;
+            --fb-text-muted: #5C6B61;
+            --fb-border: #E2E8E4;
+            --fb-accent-amber: #F59E0B;
+            --fb-accent-coral: #EF4444;
+            
+            --font-heading: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 9999px;
+            
+            --shadow-soft: 0 4px 20px rgba(27, 107, 58, 0.06);
+            --shadow-hover: 0 12px 28px rgba(27, 107, 58, 0.12);
+            --transition-smooth: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ==========================================================================
+           2. BASE & TYPOGRAPHY
+           ========================================================================== */
+        body {
+            font-family: var(--font-body);
+            background-color: var(--fb-cream-bg);
+            color: var(--fb-text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--fb-cream-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C4D4CA;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--fb-green-primary);
+        }
+
+        /* ==========================================================================
+           3. STICKY NAVBAR & LIVE SEARCH
+           ========================================================================== */
+        .fb-navbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--fb-border);
+            padding: 0.75rem 0;
+            z-index: 1030;
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--fb-green-dark), var(--fb-green-primary));
+            color: var(--fb-white);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(27, 107, 58, 0.25);
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 540px;
+            width: 100%;
+        }
+
+        .search-input-group {
+            background-color: var(--fb-cream-bg);
+            border: 1.5px solid var(--fb-border);
+            border-radius: var(--radius-pill);
+            padding: 0.25rem 0.5rem 0.25rem 1.15rem;
+            display: flex;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .search-input-group:focus-within {
+            background-color: var(--fb-white);
+            border-color: var(--fb-green-primary);
+            box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.12);
+        }
+
+        .search-input-group input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 0.925rem;
+            color: var(--fb-text-dark);
+            outline: none;
+            padding: 0.35rem 0.5rem;
+        }
+
+        .search-clear-btn {
+            border: none;
+            background: transparent;
+            color: var(--fb-text-muted);
+            padding: 0.25rem 0.5rem;
+            display: none;
+            cursor: pointer;
+        }
+
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: var(--fb-white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--fb-border);
+            box-shadow: var(--shadow-hover);
+            padding: 1rem;
+            z-index: 1050;
+            display: none;
+            animation: fadeInDown 0.2s ease;
+        }
+
+        .search-dropdown.show {
+            display: block;
+        }
+
+        .suggestion-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.38rem 0.85rem;
+            background-color: var(--fb-cream-bg);
+            border: 1px solid var(--fb-border);
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--fb-text-dark);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .suggestion-chip:hover {
+            background-color: var(--fb-green-light);
+            border-color: var(--fb-green-primary);
+            color: var(--fb-green-dark);
+        }
+
+        .nav-action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--fb-border);
+            background-color: var(--fb-white);
+            color: var(--fb-text-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 1.15rem;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-action-btn:hover {
+            background-color: var(--fb-green-light);
+            border-color: var(--fb-green-primary);
+            color: var(--fb-green-dark);
+            transform: translateY(-1px);
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: var(--radius-pill);
+            background-color: var(--fb-green-dark);
+            color: var(--fb-white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--fb-white);
+        }
+
+        .nav-badge.wishlist-badge {
+            background-color: var(--fb-accent-coral);
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION & FLOATING CARDS
+           ========================================================================== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--fb-cream-warm) 0%, #EBF5EE 100%);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(27, 107, 58, 0.08);
+        }
+
+        @media (min-width: 992px) {
+            .hero-section {
+                padding: 4rem 3.5rem;
+            }
+        }
+
+        .hero-pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--fb-white);
+            color: var(--fb-green-dark);
+            padding: 0.45rem 1rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--fb-text-dark);
+        }
+
+        .hero-title span {
+            color: var(--fb-green-dark);
+            position: relative;
+        }
+
+        .btn-fb-primary {
+            background-color: var(--fb-green-dark);
+            color: var(--fb-white);
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 0.8rem 1.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 6px 16px rgba(27, 107, 58, 0.22);
+        }
+
+        .btn-fb-primary:hover {
+            background-color: var(--fb-green-hover);
+            color: var(--fb-white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(27, 107, 58, 0.3);
+        }
+
+        .btn-fb-outline {
+            background-color: var(--fb-white);
+            color: var(--fb-green-dark);
+            border: 1.5px solid var(--fb-border);
+            border-radius: var(--radius-pill);
+            padding: 0.8rem 1.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-fb-outline:hover {
+            border-color: var(--fb-green-dark);
+            background-color: var(--fb-green-light);
+            color: var(--fb-green-dark);
+        }
+
+        .hero-visual-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+        }
+
+        .hero-main-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--fb-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 18px;
+            left: -15px;
+        }
+
+        .floating-card-2 {
+            bottom: 20px;
+            right: -12px;
+            animation-delay: 2s;
+        }
+
+        @media (max-width: 576px) {
+            .floating-card-1 { left: 10px; top: 12px; }
+            .floating-card-2 { right: 10px; bottom: 12px; }
+            .hero-main-img { height: 270px; }
+        }
+
+        /* ==========================================================================
+           5. SPECIAL OFFERS & DAILY DEALS BANNER
+           ========================================================================== */
+        .promo-banner-card {
+            background: linear-gradient(120deg, var(--fb-green-dark) 0%, #237A48 100%);
+            border-radius: var(--radius-lg);
+            color: var(--fb-white);
+            padding: 1.75rem 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 12px;
+            padding: 0.45rem 0.75rem;
+            min-width: 58px;
+            text-align: center;
+        }
+
+        .countdown-box span {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .countdown-box small {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            opacity: 0.85;
+        }
+
+        .promo-code-pill {
+            background: var(--fb-white);
+            color: var(--fb-green-dark);
+            border: 2px dashed var(--fb-green-primary);
+            border-radius: var(--radius-pill);
+            padding: 0.45rem 1rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .promo-code-pill:hover {
+            background: var(--fb-cream-warm);
+            transform: scale(1.02);
+        }
+
+        /* ==========================================================================
+           6. CATEGORIES BAR & FILTERS
+           ========================================================================== */
+        .category-scroll-container {
+            display: flex;
+            gap: 0.65rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+        }
+        .category-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            white-space: nowrap;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-pill);
+            background-color: var(--fb-white);
+            border: 1.5px solid var(--fb-border);
+            color: var(--fb-text-dark);
+            font-weight: 600;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .category-pill:hover {
+            border-color: var(--fb-green-primary);
+            background-color: var(--fb-green-light);
+        }
+
+        .category-pill.active {
+            background-color: var(--fb-green-dark);
+            border-color: var(--fb-green-dark);
+            color: var(--fb-white);
+            box-shadow: 0 4px 12px rgba(27, 107, 58, 0.2);
+        }
+
+        .filter-select {
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--fb-border);
+            background-color: var(--fb-white);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.5rem 2.2rem 0.5rem 1rem;
+            color: var(--fb-text-dark);
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            border-color: var(--fb-green-primary);
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.12);
+        }
+
+        .organic-switch-wrapper {
+            background-color: var(--fb-white);
+            border: 1.5px solid var(--fb-border);
+            border-radius: var(--radius-pill);
+            padding: 0.45rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--fb-green-dark);
+            border-color: var(--fb-green-dark);
+        }
+
+        /* ==========================================================================
+           7. PRODUCT CARDS
+           ========================================================================== */
+        .product-card {
+            background-color: var(--fb-white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--fb-border);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(46, 139, 87, 0.35);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 195px;
+            background-color: var(--fb-cream-warm);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.06);
+        }
+
+        .product-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .fb-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.28rem 0.65rem;
+            border-radius: var(--radius-pill);
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .badge-organic {
+            background-color: var(--fb-green-dark);
+            color: var(--fb-white);
+        }
+
+        .badge-discount {
+            background-color: var(--fb-accent-coral);
+            color: var(--fb-white);
+        }
+
+        .badge-fresh {
+            background-color: var(--fb-white);
+            color: var(--fb-green-dark);
+        }
+
+        .wishlist-card-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-pill);
+            background-color: rgba(255, 255, 255, 0.92);
+            border: none;
+            color: var(--fb-text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: var(--transition-smooth);
+        }
+
+        .wishlist-card-btn:hover {
+            transform: scale(1.1);
+            color: var(--fb-accent-coral);
+        }
+
+        .wishlist-card-btn.active {
+            color: var(--fb-accent-coral);
+            background-color: #FEF2F2;
+        }
+
+        .quick-view-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            opacity: 0;
+            background: rgba(26, 36, 30, 0.85);
+            color: var(--fb-white);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.35rem 0.9rem;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+            transition: var(--transition-smooth);
+            pointer-events: none;
+        }
+
+        .product-card:hover .quick-view-overlay {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .product-body {
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow:1;
+        }
+        .product-category-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--fb-green-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .product-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--fb-text-dark);
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .product-title:hover {
+            color: var(--fb-green-dark);
+        }
+
+        .product-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--fb-text-muted);
+            margin-bottom: 0.9rem;
+        }
+
+        .star-rating {
+            color: var(--fb-accent-amber);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .product-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--fb-cream-warm);
+        }
+
+        .price-current {
+            font-family: var(--font-heading);
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--fb-text-dark);
+        }
+
+        .price-old {
+            font-size: 0.82rem;
+            text-decoration: line-through;
+            color: var(--fb-text-muted);
+            margin-left: 0.3rem;
+        }
+
+        .btn-add-cart {
+            background-color: var(--fb-green-light);
+            color: var(--fb-green-dark);
+            border: 1.5px solid transparent;
+            border-radius: var(--radius-pill);
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--fb-green-dark);
+            color: var(--fb-white);
+        }
+
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--fb-green-dark);
+            color: var(--fb-white);
+            border-radius: var(--radius-pill);
+            padding: 0.2rem;
+        }
+
+        .qty-stepper button {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--fb-white);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .qty-stepper button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .qty-stepper span {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+        /* ==========================================================================
+           8. DRAWERS (OFFCANVAS) & MODALS
+           ========================================================================== */
+        .fb-offcanvas {
+            border-left: none;
+            border-top-left-radius: var(--radius-lg);
+            border-bottom-left-radius: var(--radius-lg);
+            box-shadow: -10px 0 35px rgba(0, 0, 0, 0.1);
+            width: 420px !important;
+            max-width: 92vw;
+        }
+
+        .delivery-progress-box {
+            background-color: var(--fb-cream-bg);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--fb-border);
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: var(--radius-pill);
+            background-color: #E2E8E4;
+        }
+
+        .progress-bar-fb {
+            background-color: var(--fb-green-primary);
+            border-radius: var(--radius-pill);
+            transition: width 0.35s ease;
+        }
+
+        .drawer-item-card {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem;
+            background-color: var(--fb-white);
+            border: 1px solid var(--fb-border);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.75rem;
+        }
+
+        .drawer-item-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            background-color: var(--fb-cream-warm);
+            flex-shrink: 0;
+        }
+
+        .modal-content-fb {
+            border-radius: var(--radius-lg);
+            border: none;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-product-img {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .nutrition-pill {
+            background-color: var(--fb-cream-bg);
+            border: 1px solid var(--fb-border);
+            border-radius: 12px;
+            padding: 0.55rem 0.75rem;
+            text-align: center;
+        }
+        /* ==========================================================================
+           9. FOOTER & TOASTS
+           ========================================================================== */
+        .fb-footer {
+            background-color: #132A1E;
+            color: #D6E4DC;
+            border-top-left-radius: 32px;
+            border-top-right-radius: 32px;
+            margin-top: 4.5rem;
+        }
+
+        .fb-footer h5, .fb-footer h6 {
+            color: var(--fb-white);
+        }
+
+        .footer-link {
+            color: #B4C9BD;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: var(--fb-white);
+            transform: translateX(3px);
+        }
+
+        .newsletter-form {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-pill);
+            padding: 0.3rem;
+            display: flex;
+        }
+
+        .newsletter-form input {
+            background: transparent;
+            border: none;
+            color: var(--fb-white);
+            padding: 0.45rem 1rem;
+            width: 100%;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #9EB5A8;
+        }
+
+        .fb-toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1090;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fb-toast {
+            background-color: var(--fb-text-dark);
+            color: var(--fb-white);
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: slideInUp 0.25s ease;
+            border-left: 4px solid var(--fb-green-primary);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ======================================================================
+         1. STICKY NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar navbar-expand-lg sticky-top fb-navbar">
+        <div class="container">
+            <!-- Brand Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#" onclick="resetAllFilters(); return false;">
+                <span class="brand-logo-icon">
+                    <i class="bi bi-basket2-fill"></i>
+                </span>
+                <span class="fs-4 fw-extrabold" style="color: var(--fb-green-dark);">Fresh<span style="color: var(--fb-text-dark);">Basket</span></span>
+            </a>
+
+            <!-- Mobile Action Icons -->
+            <div class="d-flex align-items-center gap-2 d-lg-none">
+                <button class="nav-action-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer" aria-label="Wishlist">
+                    <i class="bi bi-heart"></i>
+                    <span class="nav-badge wishlist-badge" id="wishlistBadgeMobile">0</span>
+                </button>
+                <button class="nav-action-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Shopping Cart">
+                    <i class="bi bi-bag"></i>
+                    <span class="nav-badge" id="cartBadgeMobile">0</span>
+                </button>
+            </div>
+
+            <!-- Live Search Bar (Responsive) -->
+            <div class="search-wrapper mx-lg-auto my-2 my-lg-0">
+                <div class="search-input-group">
+                    <i class="bi bi-search text-muted"></i>
+                    <input type="text" id="liveSearchInput" placeholder="Search organic fruits, sourdough, farm milk..." autocomplete="off">
+                    <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Clear search">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </button>
+                </div>
+
+                <!-- Popular Search Suggestions Dropdown -->
+                <div class="search-dropdown" id="searchSuggestionsDropdown">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <small class="text-uppercase fw-bold text-muted" style="font-size: 0.72rem; letter-spacing: 0.05em;">Popular Searches</small>
+                        <small class="text-success fw-semibold" style="font-size: 0.75rem;"><i class="bi bi-lightning-charge-fill"></i> Trending</small>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2" id="popularChipsContainer">
+                        <span class="suggestion-chip" data-query="Organic Avocados"><i class="bi bi-search text-success"></i> Organic Avocados</span>
+                        <span class="suggestion-chip" data-query="Sourdough Bread"><i class="bi bi-search text-success"></i> Sourdough Bread</span>
+                        <span class="suggestion-chip" data-query="Farm Milk"><i class="bi bi-search text-success"></i> Farm Milk</span>
+                        <span class="suggestion-chip" data-query="Strawberries"><i class="bi bi-search text-success"></i> Strawberries</span>
+                        <span class="suggestion-chip" data-query="Honey"><i class="bi bi-search text-success"></i> Raw Honey</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Action Icons -->
+            <div class="d-none d-lg-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2 text-start me-1">
+                    <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div style="line-height: 1.2;">
+                        <small class="text-muted d-block" style="font-size: 0.72rem;">Express Delivery</small>
+                        <span class="fw-bold" style="font-size: 0.82rem;">Under 35 Mins</span>
+                    </div>
+                </div>
+
+                <button class="nav-action-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer" title="My Wishlist">
+                    <i class="bi bi-heart"></i>
+                    <span class="nav-badge wishlist-badge" id="wishlistBadgeDesktop">0</span>
+                </button>
+
+                <button class="nav-action-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" title="Shopping Cart">
+                    <i class="bi bi-bag"></i>
+                    <span class="nav-badge" id="cartBadgeDesktop">0</span>
+                </button>
+
+                <button class="nav-action-btn" type="button" data-bs-toggle="modal" data-bs-target="#profileModal" title="Account Profile">
+                    <i class="bi bi-person"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- ======================================================================
+         MAIN CONTENT CONTAINER
+         ====================================================================== -->
+    <main class="container py-4">
+
+        <!-- ==================================================================
+             2. HERO SECTION WITH PROMOTIONAL BANNERS & FLOATING CARDS
+             ================================================================== -->
+        <section class="hero-section mb-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <div class="hero-pill-tag mb-3">
+                        <i class="bi bi-patch-check-fill text-success"></i>
+                        <span>100% Farm-Fresh & Certified Organic</span>
+                    </div>
+                    <h1 class="hero-title mb-3">
+                        Wholesome Groceries, <span>Harvested Today</span> & Delivered Fast.
+                    </h1>
+                    <p class="text-muted fs-6 mb-4 pe-lg-4" style="line-height: 1.65;">
+                        Discover crisp seasonal produce, artisan sourdough, pasture-raised dairy, and pantry essentials sourced directly from local sustainable farms.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#catalogSection" class="btn-fb-primary text-decoration-none">
+                            <span>Shop Fresh Produce</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <button type="button" class="btn-fb-outline" onclick="filterOrganicQuick()">
+                            <i class="bi bi-leaf text-success"></i>
+                            <span>Explore Organic</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="row g-3 mt-4 pt-2 border-top border-success-subtle">
+                        <div class="col-4">
+                            <h5 class="mb-0 fw-extrabold" style="color: var(--fb-green-dark);">35 Min</h5>
+                            <small class="text-muted">Express Delivery</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="mb-0 fw-extrabold" style="color: var(--fb-green-dark);">45+ Farms</h5>
+                            <small class="text-muted">Local Partners</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="mb-0 fw-extrabold" style="color: var(--fb-green-dark);">4.9 ★</h5>
+                            <small class="text-muted">Customer Rating</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="hero-visual-wrapper">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/E8F5EE/1B6B3A?text=FreshBasket+Organic+Market'"
+                             alt="Fresh organic vegetables and fruits basket" 
+                             class="hero-main-img">
+
+                        <!-- Floating Card 1 -->
+                        <div class="floating-card floating-card-1">
+                            <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                                <i class="bi bi-truck fs-5"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold" style="font-size: 0.85rem;">Free Delivery</div>
+                                <small class="text-muted" style="font-size: 0.75rem;">On orders over $35</small>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card 2 -->
+                        <div class="floating-card floating-card-2">
+                            <div class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                                <i class="bi bi-award-fill fs-5"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold" style="font-size: 0.85rem;">Zero Pesticides</div>
+                                <small class="text-muted" style="font-size: 0.75rem;">Morning Harvested</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ==================================================================
+             3. SPECIAL OFFERS & DAILY DEALS BANNER
+             ================================================================== -->
+        <section class="promo-banner-card mb-5">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-5">
+                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1 mb-2 fw-bold">
+                        <i class="bi bi-fire"></i> DAILY HARVEST DEAL
+                    </span>
+                    <h3 class="mb-1 fw-bold">Get 20% Off Your Fresh Basket!</h3>
+                    <p class="mb-0 opacity-75 small">Apply promo code at checkout on fruits, veggies & artisan bakery.</p>
+                </div>
+
+                <!-- Live Countdown Timer -->
+                <div class="col-lg-4 d-flex align-items-center justify-content-lg-center gap-2">
+                    <div class="countdown-box">
+                        <span id="timerHours">08</span>
+                        <small>Hours</small>
+                    </div>
+                    <span class="fw-bold fs-4">:</span>
+                    <div class="countdown-box">
+                        <span id="timerMinutes">45</span>
+                        <small>Mins</small>
+                    </div>
+                    <span class="fw-bold fs-4">:</span>
+                    <div class="countdown-box">
+                        <span id="timerSeconds">30</span>
+                        <small>Secs</small>
+                    </div>
+                </div>
+
+                <!-- Promo Code Copy Pill -->
+                <div class="col-lg-3 text-lg-end">
+                    <div class="promo-code-pill" id="copyPromoBtn" title="Click to copy promo code">
+                        <span>CODE: <strong id="promoCodeText">FRESH20</strong></span>
+                        <i class="bi bi-clipboard-check fs-5" id="copyPromoIcon"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ==================================================================
+             4. PRODUCT CATEGORIES BAR & INTERACTIVE FILTERS
+             ================================================================== -->
+        <section id="catalogSection" class="mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+                <div>
+                    <h2 class="mb-1">Shop by Category</h2>
+                    <p class="text-muted small mb-0" id="resultsCountText">Showing all 12 farm-fresh items</p>
+                </div>
+
+                <!-- Sort & Organic Filter Controls -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <label class="organic-switch-wrapper mb-0" for="organicOnlyToggle">
+                        <i class="bi bi-leaf-fill text-success"></i>
+                        <span>Organic Only</span>
+                        <div class="form-check form-switch m-0 ms-1">
+                            <input class="form-check-input" type="checkbox" role="switch" id="organicOnlyToggle">
+                        </div>
+                    </label>
+
+                    <select class="form-select filter-select w-auto" id="sortSelect" aria-label="Sort products">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Scrollable Category Pills -->
+            <div class="category-scroll-container" id="categoryBar">
+                <button class="category-pill active" data-category="All">
+                    <i class="bi bi-grid-fill"></i> All Groceries
+                </button>
+                <button class="category-pill" data-category="Fresh Fruits">
+                    🍓 Fresh Fruits
+                </button>
+                <button class="category-pill" data-category="Vegetables">
+                    🥦 Vegetables
+                </button>
+                <button class="category-pill" data-category="Dairy & Eggs">
+                    🥛 Dairy & Eggs
+                </button>
+                <button class="category-pill" data-category="Bakery">
+                    🥖 Bakery
+                </button>
+                <button class="category-pill" data-category="Pantry Staples">
+                    🍯 Pantry Staples
+                </button>
+                <button class="category-pill" data-category="Beverages">
+                    🍊 Beverages
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             5. GROCERY PRODUCT GRID (12+ REALISTIC ITEMS)
+             ================================================================== -->
+        <section class="mb-5">
+            <div class="row g-4" id="productGrid">
+                <!-- Dynamically rendered by JavaScript -->
+            </div>
+
+            <!-- Empty State when no products match -->
+            <div id="emptyCatalogState" class="text-center py-5 d-none">
+                <div class="mb-3" style="font-size: 3rem;">🧺</div>
+                <h4>No matching groceries found</h4>
+                <p class="text-muted">Try clearing your search term or resetting category filters.</p>
+                <button class="btn-fb-primary" onclick="resetAllFilters()">Reset All Filters</button>
+            </div>
+        </section>
+
+    </main>
+    <!-- ======================================================================
+         6. PRODUCT DETAILS MODAL (QUICK VIEW)
+         ====================================================================== -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modal-content-fb">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white rounded-circle p-2 shadow-sm z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="row g-0" id="modalProductContent">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         7. SLIDE-OUT SHOPPING CART DRAWER
+         ====================================================================== -->
+    <div class="offcanvas offcanvas-end fb-offcanvas" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+        <div class="offcanvas-header border-bottom">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-bag-check-fill text-success fs-4"></i>
+                <h5 class="offcanvas-title mb-0" id="cartDrawerLabel">Your Fresh Basket</h5>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column">
+            <!-- Free Delivery Progress Bar -->
+            <div class="delivery-progress-box mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <small class="fw-semibold" id="freeDeliveryText">Add $35.00 more for FREE Express Delivery!</small>
+                    <i class="bi bi-truck text-success"></i>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar progress-bar-fb" id="freeDeliveryBar" role="progressbar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div class="flex-grow-1 overflow-auto pe-1" id="cartItemsContainer">
+                <!-- Dynamically populated -->
+            </div>
+
+            <!-- Cart Summary & Promo Footer -->
+            <div class="border-top pt-3 mt-2" id="cartFooterSection">
+                <!-- Promo Code Input -->
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control rounded-start-pill" id="cartPromoInput" placeholder="Promo code (try FRESH20)" style="font-size: 0.88rem;">
+                    <button class="btn btn-outline-success rounded-end-pill px-3 fw-semibold" type="button" id="applyCartPromoBtn">Apply</button>
+                </div>
+                <div id="promoAppliedFeedback" class="small text-success fw-semibold mb-2 d-none">
+                    <i class="bi bi-check-circle-fill"></i> Promo code <strong>FRESH20</strong> applied (20% Off)!
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="d-flex justify-content-between small text-muted mb-1">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between small text-success mb-1 d-none" id="cartDiscountRow">
+                    <span>Promo Discount (20%)</span>
+                    <span id="cartDiscount">-$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between small text-muted mb-2">
+                    <span>Delivery Fee</span>
+                    <span id="cartDeliveryFee">$4.99</span>
+                </div>
+                <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-2 mb-3">
+                    <span>Total</span>
+                    <span style="color: var(--fb-green-dark);" id="cartTotal">$0.00</span>
+                </div>
+
+                <button type="button" class="btn-fb-primary w-100 justify-content-center py-2.5" id="checkoutBtn">
+                    <span>Proceed to Checkout</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ======================================================================
+         8. SLIDE-OUT WISHLIST DRAWER
+         ====================================================================== -->
+    <div class="offcanvas offcanvas-end fb-offcanvas" tabindex="-1" id="wishlistDrawer" aria-labelledby="wishlistDrawerLabel">
+        <div class="offcanvas-header border-bottom">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-heart-fill text-danger fs-5"></i>
+                <h5 class="offcanvas-title mb-0" id="wishlistDrawerLabel">Saved Favorites</h5>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistItemsContainer">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         CHECKOUT CONFIRMATION MODAL
+         ====================================================================== -->
+    <div class="modal fade" id="checkoutConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-fb text-center p-4">
+                <div class="modal-body">
+                    <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 72px; height: 72px;">
+                        <i class="bi bi-check-lg" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h3 class="mb-2">Order Confirmed!</h3>
+                    <p class="text-muted mb-3">Thank you for shopping with <strong>FreshBasket</strong>. Our local farm partners are packing your fresh groceries right now.</p>
+                    <div class="p-3 rounded-4 mb-4" style="background-color: var(--fb-cream-bg); border: 1px solid var(--fb-border);">
+                        <div class="small text-muted">Order Reference</div>
+                        <div class="fw-bold fs-5" style="color: var(--fb-green-dark);" id="orderRefNumber">#FB-84920</div>
+                        <div class="small text-success mt-1"><i class="bi bi-clock"></i> Estimated Arrival: 30 - 35 mins</div>
+                    </div>
+                    <button type="button" class="btn-fb-primary w-100 justify-content-center" data-bs-dismiss="modal">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         USER PROFILE QUICK MODAL
+         ====================================================================== -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content modal-content-fb p-3 text-center">
+                <div class="modal-body">
+                    <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-2 fw-bold fs-4" style="width: 60px; height: 60px;">
+                        JD
+                    </div>
+                    <h5 class="mb-0">Jordan Davis</h5>
+                    <small class="text-muted d-block mb-3">FreshBasket Green Member</small>
+                    <div class="d-grid gap-2 text-start">
+                        <div class="p-2 rounded-3 bg-light small">
+                            <i class="bi bi-geo-alt text-success me-1"></i> 742 Evergreen Terrace
+                        </div>
+                        <div class="p-2 rounded-3 bg-light small">
+                            <i class="bi bi-star-fill text-warning me-1"></i> 420 Green Reward Points
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill mt-3 w-100" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ======================================================================
+         9. MODERN FOOTER
+         ====================================================================== -->
+    <footer class="fb-footer pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="brand-logo-icon">
+                            <i class="bi bi-basket2-fill"></i>
+                        </span>
+                        <span class="fs-4 fw-bold text-white">FreshBasket</span>
+                    </div>
+                    <p class="small text-light opacity-75 mb-3">
+                        Connecting conscious households directly with sustainable local farms, artisan bakers, and organic producers since 2021.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-white bg-opacity-10 text-white px-3 py-2 rounded-pill"><i class="bi bi-shield-check text-success"></i> 100% Organic</span>
+                        <span class="badge bg-white bg-opacity-10 text-white px-3 py-2 rounded-pill"><i class="bi bi-recycle text-success"></i> Eco Packaging</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h6 class="mb-3">Marketplace</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#catalogSection" class="footer-link" onclick="selectCategory('Fresh Fruits')">Fresh Fruits</a></li>
+                        <li><a href="#catalogSection" class="footer-link" onclick="selectCategory('Vegetables')">Organic Vegetables</a></li>
+                        <li><a href="#catalogSection" class="footer-link" onclick="selectCategory('Dairy & Eggs')">Dairy & Eggs</a></li>
+                        <li><a href="#catalogSection" class="footer-link" onclick="selectCategory('Bakery')">Artisan Bakery</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h6 class="mb-3">Customer Care</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">Track Basket</a></li>
+                        <li><a href="#" class="footer-link" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer">Saved Wishlist</a></li>
+                        <li><a href="#catalogSection" class="footer-link" onclick="filterOrganicQuick()">Farm Standards</a></li>
+                        <li><a href="#" class="footer-link" onclick="showToast('24/7 Live Support is available!')">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h6 class="mb-2">Join the Harvest Club</h6>
+                    <p class="small opacity-75 mb-3">Subscribe for weekly seasonal recipes & exclusive farm-fresh discounts.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 gap-3 small opacity-75">
+                <div>&copy; 2026 FreshBasket Marketplace. All rights reserved.</div>
+                <div class="d-flex align-items-center gap-3 fs-5">
+                    <i class="bi bi-credit-card-2-front" title="Credit Cards Accepted"></i>
+                    <i class="bi bi-apple" title="Apple Pay"></i>
+                    <i class="bi bi-google" title="Google Pay"></i>
+                    <i class="bi bi-paypal" title="PayPal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="fb-toast-container" id="toastContainer"></div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- ======================================================================
+         APPLICATION JAVASCRIPT
+         ====================================================================== -->
+    <script>
+        // ====================================================================
+        // 1. REALISTIC GROCERY PRODUCT DATASET (12 ITEMS)
+        // ====================================================================
+        const GROCERY_PRODUCTS = [
+            {
+                id: 1,
+                name: "Organic Hass Avocados",
+                category: "Fresh Fruits",
+                price: 5.49,
+                oldPrice: 6.99,
+                weight: "4 Count Bag (600g)",
+                rating: 4.9,
+                reviews: 142,
+                organic: true,
+                badge: "20% Off",
+                badgeType: "discount",
+                origin: "Ventura County, CA",
+                calories: "160 kcal / 100g",
+                protein: "2.0g",
+                fiber: "6.7g",
+                image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",
+                description: "Creamy, nutrient-dense organic Hass avocados hand-picked at peak maturity. Rich in heart-healthy monounsaturated fats, potassium, and dietary fiber."
+            },
+            {
+                id: 2,
+                name: "Artisan Country Sourdough Bread",
+                category: "Bakery",
+                price: 6.25,
+                oldPrice: null,
+                weight: "750g Loaf",
+                rating: 4.9,
+                reviews: 218,
+                organic: true,
+                badge: "Baked Today",
+                badgeType: "fresh",
+                origin: "Hearthstone Bakehouse",
+                calories: "230 kcal / 100g",
+                protein: "8.5g",
+                fiber: "3.2g",
+                image: "https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=600&q=80",
+                description: "Naturally leavened for 36 hours using stone-milled organic heirloom wheat flour, filtered water, and sea salt. Features a crackling caramelized crust and airy, tangy crumb."
+            },
+            {
+                id: 3,
+                name: "Pasture-Raised Whole Farm Milk",
+                category: "Dairy & Eggs",
+                price: 4.79,
+                oldPrice: null,
+                weight: "1 Gallon (Glass Bottle)",
+                rating: 4.8,
+                reviews: 96,
+                organic: true,
+                badge: "Organic",
+                badgeType: "organic",
+                origin: "Clover Meadow Dairy",
+                calories: "150 kcal / cup",
+                protein: "8.0g",
+                fiber: "0g",
+                image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80",
+                description: "Non-homogenized, low-temperature pasteurized whole milk from grass-fed cows grazing on lush green pastures. Bottled fresh daily in returnable glass."
+            },
+            {
+                id: 4,
+                name: "Sweet Albion Strawberries",
+                category: "Fresh Fruits",
+                price: 4.49,
+                oldPrice: 5.49,
+                weight: "1 lb (454g) Punnet",
+                rating: 4.7,
+                reviews: 184,
+                organic: true,
+                badge: "Organic",
+                badgeType: "organic",
+                origin: "Salinas Valley, CA",
+                calories: "32 kcal / 100g",
+                protein: "0.7g",
+                fiber: "2.0g",
+                image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80",
+                description: "Sun-ripened, ruby-red strawberries bursting with natural sweetness and aroma. Packed with Vitamin C and antioxidants for snacking or smoothies."
+            },
+            {
+                id: 5,
+                name: "Baby Heirloom Spinach Leaves",
+                category: "Vegetables",
+                price: 3.49,
+                oldPrice: null,
+                weight: "250g Clamshell",
+                rating: 4.8,
+                reviews: 79,
+                organic: true,
+                badge: "Fresh",
+                badgeType: "fresh",
+                origin: "GreenLeaf Hydroponics",
+                calories: "23 kcal / 100g",
+                protein: "2.9g",
+                fiber: "2.2g",
+                image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80",
+                description: "Triple-washed, tender baby spinach leaves harvested at dawn. Crisp texture ideal for vibrant salads, warm sautés, and nutrient-packed green juices."
+            },
+            {
+                id: 6,
+                name: "Free-Range Heritage Brown Eggs",
+                category: "Dairy & Eggs",
+                price: 6.99,
+                oldPrice: 7.99,
+                weight: "12 Large Eggs",
+                rating: 4.9,
+                reviews: 310,
+                organic: true,
+                badge: "Organic",
+                badgeType: "organic",
+                origin: "Sunnybrook Pastures",
+                calories: "70 kcal / egg",
+                protein: "6.0g",
+                fiber: "0g",
+                image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80",
+                description: "Rich, golden-yolked eggs laid by hens roaming freely on certified organic pastures. High in Omega-3 fatty acids and Vitamin D."
+            },
+            {
+                id: 7,
+                name: "Vine-Ripened Cherry Tomatoes",
+                category: "Vegetables",
+                price: 3.99,
+                oldPrice: null,
+                weight: "500g Basket",
+                rating: 4.6,
+                reviews: 64,
+                organic: false,
+                badge: "Farm Pick",
+                badgeType: "fresh",
+                origin: "Sunburst Greenhouses",
+                calories: "18 kcal / 100g",
+                protein: "0.9g",
+                fiber: "1.2g",
+                image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=600&q=80",
+                description: "Sweet, crisp cherry tomatoes left on the vine until the moment of harvest to lock in bright, balanced acidity and sweetness."
+            },
+            {
+                id: 8,
+                name: "Raw Wildflower Blossom Honey",
+                category: "Pantry Staples",
+                price: 11.50,
+                oldPrice: 13.50,
+                weight: "340g Glass Jar",
+                rating: 5.0,
+                reviews: 156,
+                organic: true,
+                badge: "15% Off",
+                badgeType: "discount",
+                origin: "Blue Ridge Apiaries",
+                calories: "64 kcal / tbsp",
+                protein: "0.1g",
+                fiber: "0g",
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80",
+                description: "Unfiltered, unheated raw wildflower honey retaining natural pollen, enzymes, and floral notes. Drizzle over yogurt, toast, or herbal tea."
+            },
+            {
+                id: 9,
+                name: "Cold-Pressed Valencia Orange Juice",
+                category: "Beverages",
+                price: 5.99,
+                oldPrice: null,
+                weight: "1 Liter Bottle",
+                rating: 4.8,
+                reviews: 112,
+                organic: true,
+                badge: "Fresh Pressed",
+                badgeType: "fresh",
+                origin: "Orchard Grove Juicery",
+                calories: "110 kcal / cup",
+                protein: "2.0g",
+                fiber: "0.5g",
+                image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=600&q=80",
+                description: "100% pure cold-pressed Valencia oranges with zero added sugar, water, or preservatives. Bursting with bright citrus flavor."
+            },
+            {
+                id: 10,
+                name: "Extra Virgin Cold-Pressed Olive Oil",
+                category: "Pantry Staples",
+                price: 16.99,
+                oldPrice: 19.99,
+                weight: "750ml Dark Glass",
+                rating: 4.9,
+                reviews: 204,
+                organic: true,
+                badge: "Organic",
+                badgeType: "organic",
+                origin: "Paso Robles Estates",
+                calories: "120 kcal / tbsp",
+                protein: "0g",
+                fiber: "0g",
+                image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80",
+                description: "First-press organic Arbequina olives yielding a smooth, fruity oil with a delicate peppery finish. Ideal for dressings and finishing dishes."
+            },
+            {
+                id: 11,
+                name: "Honeycrisp Orchard Apples",
+                category: "Fresh Fruits",
+                price: 4.99,
+                oldPrice: null,
+                weight: "1 kg (4-5 Apples)",
+                rating: 4.7,
+                reviews: 93,
+                organic: false,
+                badge: "Crisp",
+                badgeType: "fresh",
+                origin: "Yakima Valley, WA",
+                calories: "52 kcal / 100g",
+                protein: "0.3g",
+                fiber: "2.4g",
+                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80",
+                description: "Explosively crisp and juicy Honeycrisp apples balancing sweet honey notes with refreshing tartness."
+            },
+            {
+                id: 12,
+                name: "Organic Matcha Green Tea Latte",
+                category: "Beverages",
+                price: 4.29,
+                oldPrice: 4.99,
+                weight: "330ml Glass Bottle",
+                rating: 4.6,
+                reviews: 58,
+                organic: true,
+                badge: "Organic",
+                badgeType: "organic",
+                origin: "Uji Tea Collective",
+                calories: "95 kcal / bottle",
+                protein: "3.5g",
+                fiber: "1.0g",
+                image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80",
+                description: "Ceremonial-grade shade-grown matcha whisked with creamy oat milk and a touch of organic agave nectar for calm, sustained focus."
+            }
+        ];
+
+        // ====================================================================
+        // 2. APPLICATION STATE
+        // ====================================================================
+        let state = {
+            selectedCategory: "All",
+            searchQuery: "",
+            sortBy: "featured",
+            organicOnly: false,
+            cart: [
+                { id: 1, qty: 1 },
+                { id: 2, qty: 1 }
+            ], // Pre-populated with 2 sample items for immediate interactive feel
+            wishlist: [3, 4],
+            promoApplied: false
+        };
+
+        const FREE_DELIVERY_THRESHOLD = 35.00;
+        const DELIVERY_FEE = 4.99;
+        // ====================================================================
+        // 3. DOM ELEMENTS & INITIALIZATION
+        // ====================================================================
+        const productGrid = document.getElementById("productGrid");
+        const emptyCatalogState = document.getElementById("emptyCatalogState");
+        const resultsCountText = document.getElementById("resultsCountText");
+        const liveSearchInput = document.getElementById("liveSearchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const searchDropdown = document.getElementById("searchSuggestionsDropdown");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProducts();
+            renderCart();
+            renderWishlist();
+            startCountdownTimer();
+            bindEvents();
+        });
+
+        // ====================================================================
+        // 4. EVENT LISTENERS
+        // ====================================================================
+        function bindEvents() {
+            // Live Search Input & Suggestions Dropdown
+            liveSearchInput.addEventListener("focus", () => {
+                searchDropdown.classList.add("show");
+            });
+
+            liveSearchInput.addEventListener("input", (e) => {
+                state.searchQuery = e.target.value.trim();
+                clearSearchBtn.style.display = state.searchQuery ? "block" : "none";
+                renderProducts();
+            });
+
+            clearSearchBtn.addEventListener("click", () => {
+                liveSearchInput.value = "";
+                state.searchQuery = "";
+                clearSearchBtn.style.display = "none";
+                renderProducts();
+            });
+
+            // Close search dropdown when clicking outside
+            document.addEventListener("click", (e) => {
+                if (!e.target.closest(".search-wrapper")) {
+                    searchDropdown.classList.remove("show");
+                }
+            });
+
+            // Popular Search Suggestion Chips
+            document.querySelectorAll(".suggestion-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    const q = chip.getAttribute("data-query");
+                    liveSearchInput.value = q;
+                    state.searchQuery = q;
+                    clearSearchBtn.style.display = "block";
+                    searchDropdown.classList.remove("show");
+                    renderProducts();
+                    document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+                });
+            });
+
+            // Category Pills
+            document.querySelectorAll("#categoryBar .category-pill").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectCategory(btn.getAttribute("data-category"));
+                });
+            });
+
+            // Sort Select
+            document.getElementById("sortSelect").addEventListener("change", (e) => {
+                state.sortBy = e.target.value;
+                renderProducts();
+            });
+
+            // Organic Only Switch
+            document.getElementById("organicOnlyToggle").addEventListener("change", (e) => {
+                state.organicOnly = e.target.checked;
+                renderProducts();
+            });
+
+            // Copy Promo Code Banner Button
+            document.getElementById("copyPromoBtn").addEventListener("click", () => {
+                copyTextFallback("FRESH20");
+                const icon = document.getElementById("copyPromoIcon");
+                icon.className = "bi bi-check2-circle text-success fs-5";
+                showToast("Promo code FRESH20 copied to clipboard!");
+                setTimeout(() => {
+                    icon.className = "bi bi-clipboard-check fs-5";
+                }, 2500);
+            });
+
+            // Apply Promo Code inside Cart Drawer
+            document.getElementById("applyCartPromoBtn").addEventListener("click", () => {
+                const inputVal = document.getElementById("cartPromoInput").value.trim().toUpperCase();
+                if (inputVal === "FRESH20") {
+                    state.promoApplied = true;
+                    document.getElementById("promoAppliedFeedback").classList.remove("d-none");
+                    renderCart();
+                    showToast("20% discount applied with FRESH20!");
+                } else {
+                    showToast("Invalid code. Try FRESH20 for 20% off!");
+                }
+            });
+
+            // Checkout Button
+            document.getElementById("checkoutBtn").addEventListener("click", () => {
+                if (state.cart.length === 0) return;
+                
+                // Generate random order reference
+                const randomRef = "#FB-" + Math.floor(10000 + Math.random() * 90000);
+                document.getElementById("orderRefNumber").textContent = randomRef;
+
+                // Hide Cart Offcanvas
+                const cartOffcanvas = bootstrap.Offcanvas.getInstance(document.getElementById("cartDrawer"));
+                if (cartOffcanvas) cartOffcanvas.hide();
+
+                // Reset cart state
+                state.cart = [];
+                state.promoApplied = false;
+                document.getElementById("cartPromoInput").value = "";
+                document.getElementById("promoAppliedFeedback").classList.add("d-none");
+                renderCart();
+                renderProducts();
+
+                // Show Confirmation Modal
+                const confirmModal = new bootstrap.Modal(document.getElementById("checkoutConfirmModal"));
+                confirmModal.show();
+            });
+
+            // Newsletter Form
+            document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById("newsletterEmail");
+                if (emailInput.value) {
+                    showToast(`Welcome to FreshBasket! Subscribed ${emailInput.value}`);
+                    emailInput.value = "";
+                }
+            });
+        }
+        // ====================================================================
+        // 5. FILTERING, SORTING & RENDERING PRODUCT GRID
+        // ====================================================================
+        function selectCategory(category) {
+            state.selectedCategory = category;
+            document.querySelectorAll("#categoryBar .category-pill").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-category") === category);
+            });
+            renderProducts();
+        }
+
+        function filterOrganicQuick() {
+            state.organicOnly = true;
+            document.getElementById("organicOnlyToggle").checked = true;
+            renderProducts();
+            document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+            showToast("Showing 100% Certified Organic products");
+        }
+
+        function resetAllFilters() {
+            state.selectedCategory = "All";
+            state.searchQuery = "";
+            state.sortBy = "featured";
+            state.organicOnly = false;
+
+            liveSearchInput.value = "";
+            clearSearchBtn.style.display = "none";
+            document.getElementById("sortSelect").value = "featured";
+            document.getElementById("organicOnlyToggle").checked = false;
+
+            document.querySelectorAll("#categoryBar .category-pill").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-category") === "All");
+            });
+
+            renderProducts();
+        }
+
+        function getFilteredProducts() {
+            let filtered = [...GROCERY_PRODUCTS];
+
+            // Category Filter
+            if (state.selectedCategory !== "All") {
+                filtered = filtered.filter(p => p.category === state.selectedCategory);
+            }
+
+            // Organic Filter
+            if (state.organicOnly) {
+                filtered = filtered.filter(p => p.organic);
+            }
+
+            // Search Query Filter
+            if (state.searchQuery) {
+                const q = state.searchQuery.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(q) || 
+                    p.category.toLowerCase().includes(q) ||
+                    p.description.toLowerCase().includes(q)
+                );
+            }
+
+            // Sorting
+            if (state.sortBy === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.sortBy === "rating") {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            return filtered;
+        }
+
+        function renderProducts() {
+            const products = getFilteredProducts();
+            resultsCountText.textContent = `Showing ${products.length} farm-fresh ${products.length === 1 ? "item" : "items"}`;
+
+            if (products.length === 0) {
+                productGrid.innerHTML = "";
+                emptyCatalogState.classList.remove("d-none");
+                return;
+            }
+
+            emptyCatalogState.classList.add("d-none");
+
+            productGrid.innerHTML = products.map(product => {
+                const isWishlisted = state.wishlist.includes(product.id);
+                const cartItem = state.cart.find(item => item.id === product.id);
+                const qty = cartItem ? cartItem.qty : 0;
+
+                const badgeClass = product.badgeType === "discount" ? "badge-discount" :
+                                   product.badgeType === "organic" ? "badge-organic" : "badge-fresh";
+
+                return `
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <article class="product-card">
+                        <div class="product-img-wrapper" onclick="openProductModal(${product.id})">
+                            <div class="product-badges">
+                                <span class="fb-badge ${badgeClass}">${product.badge}</span>
+                                ${product.organic && product.badge !== 'Organic' ? '<span class="fb-badge badge-organic">Organic</span>' : ''}
+                            </div>
+                            <button type="button" class="wishlist-card-btn ${isWishlisted ? 'active' : ''}" 
+                                    onclick="event.stopPropagation(); toggleWishlist(${product.id})" 
+                                    aria-label="Toggle Wishlist">
+                                <i class="bi ${isWishlisted ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                            </button>
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/400x300/F4F1EA/1B6B3A?text=${encodeURIComponent(product.name)}'"
+                                 alt="${product.name}" loading="lazy">
+                            <div class="quick-view-overlay">
+                                <i class="bi bi-eye me-1"></i> Quick View
+                            </div>
+                        </div>
+
+                        <div class="product-body">
+                            <div class="product-category-label">${product.category}</div>
+                            <h3 class="product-title" onclick="openProductModal(${product.id})">${product.name}</h3>
+                            
+                            <div class="product-meta">
+                                <span>${product.weight}</span>
+                                <span class="star-rating">
+                                    <i class="bi bi-star-fill"></i> ${product.rating} <span class="text-muted fw-normal">(${product.reviews})</span>
+                                </span>
+                            </div>
+
+                            <div class="product-footer">
+                                <div>
+                                    <span class="price-current">$${product.price.toFixed(2)}</span>
+                                    ${product.oldPrice ? `<span class="price-old">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                                </div>
+
+                                ${qty === 0 ? `
+                                    <button type="button" class="btn-add-cart" onclick="addToCart(${product.id})">
+                                        <i class="bi bi-plus-lg"></i> Add
+                                    </button>
+                                ` : `
+                                    <div class="qty-stepper">
+                                        <button type="button" onclick="updateCartQty(${product.id}, -1)" aria-label="Decrease quantity">−</button>
+                                        <span>${qty}</span>
+                                        <button type="button" onclick="updateCartQty(${product.id}, 1)" aria-label="Increase quantity">+</button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                `;
+            }).join("");
+        }// ====================================================================
+        // 6. PRODUCT DETAILS MODAL
+        // ====================================================================
+        function openProductModal(productId) {
+            const product = GROCERY_PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const isWishlisted = state.wishlist.includes(product.id);
+            const modalContent = document.getElementById("modalProductContent");
+
+            modalContent.innerHTML = `
+                <div class="col-md-6 bg-light">
+                    <img src="${product.image}" 
+                         onerror="this.src='https://placehold.co/600x500/F4F1EA/1B6B3A?text=${encodeURIComponent(product.name)}'"
+                         alt="${product.name}" class="modal-product-img">
+                </div>
+                <div class="col-md-6 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge bg-success-subtle text-success rounded-pill px-3">${product.category}</span>
+                            ${product.organic ? '<span class="badge bg-success rounded-pill px-3">100% Organic</span>' : ''}
+                        </div>
+                        <h3 class="mb-1">${product.name}</h3>
+                        <div class="d-flex align-items-center gap-3 text-muted small mb-3">
+                            <span>${product.weight}</span>
+                            <span>•</span>
+                            <span class="star-rating"><i class="bi bi-star-fill"></i> ${product.rating} (${product.reviews} reviews)</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="fs-3 fw-extrabold" style="color: var(--fb-green-dark);">$${product.price.toFixed(2)}</span>
+                            ${product.oldPrice ? `<span class="text-muted text-decoration-line-through ms-2">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                        </div>
+
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">${product.description}</p>
+
+                        <div class="small mb-3">
+                            <strong><i class="bi bi-geo-alt-fill text-success"></i> Farm Origin:</strong> ${product.origin}
+                        </div>
+
+                        <!-- Nutritional Highlights -->
+                        <div class="row g-2 mb-4">
+                            <div class="col-4">
+                                <div class="nutrition-pill">
+                                    <small class="text-muted d-block" style="font-size: 0.7rem;">Energy</small>
+                                    <strong style="font-size: 0.82rem;">${product.calories}</strong>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="nutrition-pill">
+                                    <small class="text-muted d-block" style="font-size: 0.7rem;">Protein</small>
+                                    <strong style="font-size: 0.82rem;">${product.protein}</strong>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="nutrition-pill">
+                                    <small class="text-muted d-block" style="font-size: 0.7rem;">Fiber</small>
+                                    <strong style="font-size: 0.82rem;">${product.fiber}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn-fb-primary flex-grow-1 justify-content-center" 
+                                onclick="addToCart(${product.id}); bootstrap.Modal.getInstance(document.getElementById('productDetailModal')).hide();">
+                            <i class="bi bi-bag-plus"></i> Add to Basket
+                        </button>
+                        <button type="button" class="nav-action-btn ${isWishlisted ? 'text-danger border-danger' : ''}" 
+                                onclick="toggleWishlist(${product.id}); openProductModal(${product.id});" 
+                                title="Save to Wishlist">
+                            <i class="bi ${isWishlisted ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const modalEl = document.getElementById("productDetailModal");
+            const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modalInstance.show();
+        }
+        // ====================================================================
+        // 7. SHOPPING CART LOGIC & DRAWER RENDERING
+        // ====================================================================
+        function addToCart(productId) {
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: productId, qty: 1 });
+            }
+            const product = GROCERY_PRODUCTS.find(p => p.id === productId);
+            renderCart();
+            renderProducts();
+            showToast(`Added ${product.name} to your basket`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = state.cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            renderCart();
+            renderProducts();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            renderCart();
+            renderProducts();
+            showToast("Item removed from basket");
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cartItemsContainer");
+            const footerSection = document.getElementById("cartFooterSection");
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+
+            // Update Badges
+            document.getElementById("cartBadgeDesktop").textContent = totalItems;
+            document.getElementById("cartBadgeMobile").textContent = totalItems;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5 my-4">
+                        <div class="mb-3" style="font-size: 3rem;">🛒</div>
+                        <h5>Your FreshBasket is empty</h5>
+                        <p class="text-muted small mb-4">Fill it with crisp organic fruits, vegetables & daily essentials.</p>
+                        <button type="button" class="btn-fb-primary" data-bs-dismiss="offcanvas">Start Shopping</button>
+                    </div>
+                `;
+                footerSection.classList.add("d-none");
+                updateDeliveryProgress(0);
+                return;
+            }
+
+            footerSection.classList.remove("d-none");
+
+            let subtotal = 0;
+            container.innerHTML = state.cart.map(item => {
+                const product = GROCERY_PRODUCTS.find(p => p.id === item.id);
+                const lineTotal = product.price * item.qty;
+                subtotal += lineTotal;
+
+                return `
+                <div class="drawer-item-card">
+                    <img src="${product.image}" alt="${product.name}" class="drawer-item-img">
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h6 class="mb-0 text-truncate" style="font-size: 0.92rem;">${product.name}</h6>
+                            <button type="button" class="btn btn-link text-muted p-0 ms-2" onclick="removeFromCart(${product.id})" title="Remove">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted d-block mb-2">${product.weight}</small>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold" style="color: var(--fb-green-dark);">$${lineTotal.toFixed(2)}</span>
+                            <div class="qty-stepper" style="padding: 0.15rem;">
+                                <button type="button" style="width: 24px; height: 24px;" onclick="updateCartQty(${product.id}, -1)">−</button>
+                                <span style="min-width: 24px; font-size: 0.82rem;">${item.qty}</span>
+                                <button type="button" style="width: 24px; height: 24px;" onclick="updateCartQty(${product.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join("");
+
+            // Calculations
+            const discount = state.promoApplied ? subtotal * 0.20 : 0;
+            const discountedSubtotal = subtotal - discount;
+            const delivery = discountedSubtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+            const finalTotal = discountedSubtotal + delivery;
+
+            document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+            
+            const discountRow = document.getElementById("cartDiscountRow");
+            if (state.promoApplied) {
+                discountRow.classList.remove("d-none");
+                document.getElementById("cartDiscount").textContent = `-$${discount.toFixed(2)}`;
+            } else {
+                discountRow.classList.add("d-none");
+            }
+
+            document.getElementById("cartDeliveryFee").textContent = delivery === 0 ? "FREE" : `$${delivery.toFixed(2)}`;
+            document.getElementById("cartTotal").textContent = `$${finalTotal.toFixed(2)}`;
+
+            updateDeliveryProgress(discountedSubtotal);
+        }
+
+        function updateDeliveryProgress(amount) {
+            const bar = document.getElementById("freeDeliveryBar");
+            const text = document.getElementById("freeDeliveryText");
+            const percentage = Math.min(100, (amount / FREE_DELIVERY_THRESHOLD) * 100);
+            bar.style.width = `${percentage}%`;
+
+            if (amount >= FREE_DELIVERY_THRESHOLD) {
+                text.innerHTML = `<span class="text-success"><i class="bi bi-check-circle-fill"></i> You unlocked FREE Express Delivery!</span>`;
+            } else {
+                const remaining = (FREE_DELIVERY_THRESHOLD - amount).toFixed(2);
+                text.innerHTML = `Add <strong>$${remaining}</strong> more for FREE Express Delivery!`;
+            }
+        }
+        // ====================================================================
+        // 8. WISHLIST LOGIC & DRAWER RENDERING
+        // ====================================================================
+        function toggleWishlist(productId) {
+            const idx = state.wishlist.indexOf(productId);
+            const product = GROCERY_PRODUCTS.find(p => p.id === productId);
+
+            if (idx === -1) {
+                state.wishlist.push(productId);
+                showToast(`Saved ${product.name} to wishlist`);
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast(`Removed ${product.name} from wishlist`);
+            }
+
+            renderWishlist();
+            renderProducts();
+        }
+
+        function moveWishlistToCart(productId) {
+            addToCart(productId);
+            state.wishlist = state.wishlist.filter(id => id !== productId);
+            renderWishlist();
+            renderProducts();
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById("wishlistItemsContainer");
+            const count = state.wishlist.length;
+
+            document.getElementById("wishlistBadgeDesktop").textContent = count;
+            document.getElementById("wishlistBadgeMobile").textContent = count;
+
+            if (count === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5 my-4">
+                        <div class="mb-3" style="font-size: 3rem;">💚</div>
+                        <h5>Your wishlist is empty</h5>
+                        <p class="text-muted small mb-4">Tap the heart icon on any grocery item to save it for later.</p>
+                        <button type="button" class="btn-fb-primary" data-bs-dismiss="offcanvas">Browse Groceries</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.wishlist.map(id => {
+                const product = GROCERY_PRODUCTS.find(p => p.id === id);
+                return `
+                <div class="drawer-item-card">
+                    <img src="${product.image}" alt="${product.name}" class="drawer-item-img">
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h6 class="mb-0 text-truncate" style="font-size: 0.92rem;">${product.name}</h6>
+                            <button type="button" class="btn btn-link text-danger p-0 ms-2" onclick="toggleWishlist(${product.id})" title="Remove">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted d-block mb-2">$${product.price.toFixed(2)} • ${product.weight}</small>
+                        <button type="button" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold" onclick="moveWishlistToCart(${product.id})">
+                            <i class="bi bi-bag-plus me-1"></i> Move to Basket
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join("");
+        }
+
+        // ====================================================================
+        // 9. UTILITIES: COUNTDOWN TIMER, CLIPBOARD & TOASTS
+        // ====================================================================
+        function startCountdownTimer() {
+            let totalSeconds = 8 * 3600 + 45 * 60 + 30;
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = 8 * 3600;
+                totalSeconds--;
+
+                const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+                const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+                const secs = String(totalSeconds % 60).padStart(2, "0");
+
+                document.getElementById("timerHours").textContent = hrs;
+                document.getElementById("timerMinutes").textContent = mins;
+                document.getElementById("timerSeconds").textContent = secs;
+            }, 1000);
+        }
+
+        function copyTextFallback(text) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "fb-toast";
+            toast.innerHTML = `<i class="bi bi-check-circle-fill text-success fs-5"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(10px)";
+                toast.style.transition = "all 0.25s ease";
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
